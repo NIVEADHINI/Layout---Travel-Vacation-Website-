@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wanderwise - Travel & Vacation</title>
+  <style>
+ @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #f9fafc;
+}
+
+/* ===== HEADER CONTAINER ===== */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #ffffff;
+  padding: 15px 40px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== LOGO ===== */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo img {
+  width: 100px;
+  height: 100px;
+}
+
+.logo span {
+  font-weight: 600;
+  color: #111;
+  font-size: 20px;
+}
+
+/* ===== SEARCH BAR ===== */
+.search-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+.search-bar input {
+  width: 60%;
+  padding: 12px 20px;
+  border-radius: 40px;
+  border: none;
+  background-color: #f5290e;
+  color: #fff;
+  font-size: 16px;
+  outline: none;
+}
+
+.search-bar input::placeholder {
+  color: #fff;
+}
+
+.search-bar button {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  margin-left: -40px;
+  cursor: pointer;
+}
+
+/* ===== ICONS ===== */
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.icons a {
+  color: #000;
+  font-size: 30px;
+  transition: 0.3s;
+  text-decoration: none;
+}
+
+.icons a:hover {
+  color: #f5290e;
+}
+
+.profile-img {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+/* ===== NAVIGATION MENU ===== */
+nav {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 12px 0;
+  background-color: #ffffff;
+  border-top: 1px solid #eee;
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  color: #222;
+  font-size: 16px;
+  font-weight: 500;
+  transition: color 0.3s, border-bottom 0.3s;
+  position: relative;
+}
+
+nav a:hover {
+  color: #f5290e;
+}
+
+nav a.active {
+  color: #f5290e;
+  font-weight: 600;
+}
+
+nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 100%;
+  height: 2px;
+  background-color: #f5290e;
+  border-radius: 4px;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 992px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .search-bar input {
+    width: 80%;
+  }
+
+  .icons {
+    justify-content: center;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .logo span {
+    font-size: 18px;
+  }
+
+  .search-bar input {
+    width: 90%;
+    font-size: 14px;
+  }
+
+  .icons a {
+    font-size: 18px;
+  }
+
+  nav a {
+    font-size: 14px;
+  }
+}
+/* ===== FOOTER SECTION ===== */
+.footer {
+  background-color: #0c0c0c;
+  color: #fff;
+  padding: 60px 50px 30px;
+  font-family: 'Poppins', sans-serif;
+  border-top: 4px solid #f5290e;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.footer-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.footer-logo img {
+  width: 90px;
+  margin-bottom: 10px;
+}
+
+.footer-logo h2 {
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.footer-column h3 {
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 8px;
+}
+
+.footer-column ul li a {
+  color: #bbb;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.3s;
+}
+
+.footer-column ul li a:hover {
+  color: #f5290e;
+}
+
+.footer-column p {
+  margin: 5px 0;
+  color: #bbb;
+}
+
+.footer-img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-top: 10px;
+}
+
+.social {
+  margin-top: 15px;
+}
+
+.social p {
+  font-size: 0.95rem;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.social-icons a {
+  color: #fff;
+  font-size: 1.2rem;
+  margin: 0 8px;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #f5290e;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 40px;
+  border-top: 1px solid #333;
+  padding-top: 15px;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+.footer-bottom .policy a {
+  color: #fff;
+  text-decoration: none;
+  margin: 0 5px;
+}
+
+.footer-bottom .policy a:hover {
+  color: #f5290e;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 992px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+/* Banner Section */
+.banner {
+  position: relative;
+  height: 80vh;
+  background-image: url('dban.png');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 80px;
+  color: white;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Overlay (optional, to make text readable) */
+.banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* Text Content */
+.banner-content {
+  position: relative;
+  z-index: 2;
+}
+
+.banner-content h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.banner-content p {
+  font-size: 1.5rem;
+  margin-bottom: 30px;
+}
+
+/* Buttons */
+.banner-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+button {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+/* Primary Button */
+.btn-primary {
+  background-color: #f5290e;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #d61e00;
+}
+
+/* Secondary Button */
+.btn-secondary {
+  background-color: transparent;
+  color: #f5290e;
+  border: 2px solid #f5290e;
+}
+
+.btn-secondary:hover {
+  background-color: #f5290e;
+  color: white;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .banner {
+    height: 60vh;
+    padding: 40px;
+  }
+
+  .banner-content h1 {
+    font-size: 2.2rem;
+  }
+
+  .banner-content p {
+    font-size: 1.2rem;
+  }
+
+  .banner-buttons {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+.destinations {
+  padding: 60px 80px;
+  font-family: "Poppins", sans-serif;
+  background-color: #f9f9f9;
+  text-align: center;
+}
+
+.destinations h2 {
+  font-size: 2.2rem;
+  margin-bottom: 40px;
+  color: #222;
+}
+
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  justify-content: center;
+}
+
+.destination-card {
+  background: #f5290e;
+  border-radius: 15px;
+  overflow: hidden;
+  color: white;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.destination-card:hover {
+  transform: translateY(-8px);
+}
+
+.destination-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+}
+
+.card-content {
+  padding: 15px;
+  text-align: left;
+}
+
+.card-content h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+.card-content p {
+  font-size: 0.95rem;
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.card-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-buttons button {
+  background-color: white;
+  color: black;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.card-buttons button:hover {
+  background-color: #f0f0f0;
+}
+
+.card-buttons a {
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.card-buttons a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .card-container {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+}
+
+  </style>
+</head>
+<body>
+<header>
+  <!-- Logo -->
+  <div class="logo">
+    <img src="logo.png" alt="Wanderwise Logo" />
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-bar">
+    <input type="text" placeholder="Search Destinations" />
+    <button><i class="fas fa-search"></i></button>
+  </div>
+
+  <!-- Icons -->
+  <div class="icons">
+    <a href="profile.html">
+      <img src="https://randomuser.me/api/portraits/women/68.jpg" class="profile-img" alt="Profile">
+    </a>
+    <a href="wish.html"><i class="fa-regular fa-heart"></i></a>
+    <a href="cart.html"><i class="fa-solid fa-cart-shopping"></i></a>
+    <a href="#"><i class="fa-regular fa-bell"></i></a>
+  </div>
+
+  <!-- Navigation Menu -->
+  <nav>
+    <a href="home.html" class="active">Home</a>
+    <a href="dest.html">Destinations</a>
+    <a href="cat.html">Categories</a>
+    <a href="package.html">Packages</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+</header>
+
+<section class="banner">
+  <div class="banner-content">
+    <h1>Destination your way</h1>
+    <p>in the world</p>
+  </div>
+</section>
+
+<section class="destinations">
+  <h2>Popular Destinations</h2>
+
+  <div class="card-container">
+    <!-- Row 1 -->
+    <div class="destination-card">
+      <img src="hp1.png" alt="Paris">
+      <div class="card-content">
+        <h3>Paris</h3>
+        <p>Wander through cobbled streets, marvel at world-renowned landmarks like the Eiffel Tower and Notre-Dame, or sip espresso at a charming Parisian café.</p>
+        <div class="card-buttons">
+          <button onclick="window.location.href='read.html'">Read more</button>
+          <a href="read.html">View Details</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="destination-card">
+      <img src="hp2.png" alt="Bali">
+      <div class="card-content">
+        <h3>Bali</h3>
+        <p>Explore serene temples, lush rice terraces, and vibrant beaches while embracing the island’s spiritual atmosphere and natural beauty.</p>
+        <div class="card-buttons">
+          <button onclick="window.location.href='read.html'">Read more</button>
+          <a href="read.html">View Details</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="destination-card">
+      <img src="hp3.png" alt="Cape Town">
+      <div class="card-content">
+        <h3>Cape Town</h3>
+        <p>Marvel at Table Mountain, explore beautiful coastlines, and enjoy a blend of culture, adventure, and natural beauty in South Africa.</p>
+        <div class="card-buttons">
+          <button onclick="window.location.href='read.html'">Read more</button>
+          <a href="read.html">View Details</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="destination-card">
+      <img src="hp4.png" alt="Rome">
+      <div class="card-content">
+        <h3>Rome</h3>
+        <p>Walk through history, from the Colosseum to Vatican City, and savor Italian cuisine in this eternal city of charm and art.</p>
+        <div class="card-buttons">
+          <button onclick="window.location.href='read.html'">Read more</button>
+          <a href="read.html">View Details</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="destination-card">
+      <img src="d2.png" alt="Tokyo">
+      <div class="card-content">
+        <h3>Tokyo</h3>
+        <p>Experience the perfect fusion of modern technology and traditional culture in Japan’s bustling capital.</p>
+        <div class="card-buttons">
+          <button onclick="window.location.href='read.html'">Read more</button>
+          <a href="read.html">View Details</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="destination-card">
+      <img src="d3.png" alt="New York">
+      <div class="card-content">
+        <h3>New York</h3>
+        <p>Discover the city that never sleeps — from Times Square to Central Park, every corner is full of life and culture.</p>
+        <div class="card-buttons">
+          <button onclick="window.location.href='read.html'">Read more</button>
+          <a href="read.html">View Details</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="destination-card">
+      <img src="d4.png" alt="Sydney">
+      <div class="card-content">
+        <h3>Sydney</h3>
+        <p>See the iconic Opera House, enjoy Bondi Beach, and explore the relaxed and beautiful Australian lifestyle.</p>
+        <div class="card-buttons">
+          <button onclick="window.location.href='read.html'">Read more</button>
+          <a href="read.html">View Details</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="destination-card">
+      <img src="d5.png" alt="Dubai">
+      <div class="card-content">
+        <h3>Dubai</h3>
+        <p>Luxury shopping, desert adventures, and stunning architecture define this dazzling desert metropolis.</p>
+        <div class="card-buttons">
+          <button onclick="window.location.href='read.html'">Read more</button>
+          <a href="read.html">View Details</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="destination-card">
+      <img src="d6.png" alt="Tokyo">
+      <div class="card-content">
+        <h3>Tokyo</h3>
+        <p>Experience the perfect fusion of modern technology and traditional culture in Japan’s bustling capital.</p>
+        <div class="card-buttons">
+          <button onclick="window.location.href='read.html'">Read more</button>
+          <a href="read.html">View Details</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="destination-card">
+      <img src="d7.png" alt="New York">
+      <div class="card-content">
+        <h3>New York</h3>
+        <p>Discover the city that never sleeps — from Times Square to Central Park, every corner is full of life and culture.</p>
+        <div class="card-buttons">
+          <button onclick="window.location.href='read.html'">Read more</button>
+          <a href="read.html">View Details</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="destination-card">
+      <img src="d8.png" alt="Sydney">
+      <div class="card-content">
+        <h3>Sydney</h3>
+        <p>See the iconic Opera House, enjoy Bondi Beach, and explore the relaxed and beautiful Australian lifestyle.</p>
+        <div class="card-buttons">
+          <button onclick="window.location.href='read.html'">Read more</button>
+          <a href="read.html">View Details</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="destination-card">
+      <img src="d9.png" alt="Dubai">
+      <div class="card-content">
+        <h3>Dubai</h3>
+        <p>Luxury shopping, desert adventures, and stunning architecture define this dazzling desert metropolis.</p>
+        <div class="card-buttons">
+          <button onclick="window.location.href='read.html'">Read more</button>
+          <a href="read.html">View Details</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+</body>
+<!-- ====== FOOTER SECTION ====== -->
+<footer class="footer">
+  <div class="footer-container">
+    
+    <!-- Logo -->
+    <div class="footer-logo">
+      <img src="logo.png" alt="Wanderwise Logo">
+      <h2>Wanderwise</h2>
+    </div>
+
+    <!-- About Us -->
+    <div class="footer-column">
+      <h3>About Us</h3>
+      <ul>
+        <li><a href="#">Who We Are</a></li>
+        <li><a href="#">Our Mission</a></li>
+        <li><a href="#">How It Works</a></li>
+        <li><a href="#">Success</a></li>
+        <li><a href="#">Vacations</a></li>
+      </ul>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-column">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">Browse</a></li>
+        <li><a href="#">Packages</a></li>
+        <li><a href="#">Categories</a></li>
+        <li><a href="#">Support</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+
+    <!-- Explore -->
+    <div class="footer-column">
+      <h3>Explore</h3>
+      <ul>
+        <li><a href="#">Adventure</a></li>
+        <li><a href="#">Beach</a></li>
+        <li><a href="#">City Tours</a></li>
+        <li><a href="#">Family</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact & Social -->
+    <div class="footer-column contact">
+      <h3>Contact & Social</h3>
+      <p>123 Saik Street, Chennai, TN</p>
+      <p>+91-7867980-688</p>
+      <p>Wan@wanderwisetravel.com</p>
+      <img src="foot1.png" alt="Travel" class="footer-img">
+
+      <div class="social">
+        <p>Follow Us On :</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-google"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 wanderwisevacation. All rights reserved.</p>
+    <div class="policy">
+      <a href="#">Terms & Conditions</a> |
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+</html>

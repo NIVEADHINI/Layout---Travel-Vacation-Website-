@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wanderwise - Travel & Vacation</title>
+  <style>
+ @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #f9fafc;
+}
+
+/* ===== HEADER CONTAINER ===== */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #ffffff;
+  padding: 15px 40px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== LOGO ===== */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo img {
+  width: 100px;
+  height: 100px;
+}
+
+.logo span {
+  font-weight: 600;
+  color: #111;
+  font-size: 20px;
+}
+
+/* ===== SEARCH BAR ===== */
+.search-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+.search-bar input {
+  width: 60%;
+  padding: 12px 20px;
+  border-radius: 40px;
+  border: none;
+  background-color: #f5290e;
+  color: #fff;
+  font-size: 16px;
+  outline: none;
+}
+
+.search-bar input::placeholder {
+  color: #fff;
+}
+
+.search-bar button {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  margin-left: -40px;
+  cursor: pointer;
+}
+
+/* ===== ICONS ===== */
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.icons a {
+  color: #000;
+  font-size: 30px;
+  transition: 0.3s;
+  text-decoration: none;
+}
+
+.icons a:hover {
+  color: #f5290e;
+}
+
+.profile-img {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+/* ===== NAVIGATION MENU ===== */
+nav {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 12px 0;
+  background-color: #ffffff;
+  border-top: 1px solid #eee;
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  color: #222;
+  font-size: 16px;
+  font-weight: 500;
+  transition: color 0.3s, border-bottom 0.3s;
+  position: relative;
+}
+
+nav a:hover {
+  color: #f5290e;
+}
+
+nav a.active {
+  color: #f5290e;
+  font-weight: 600;
+}
+
+nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 100%;
+  height: 2px;
+  background-color: #f5290e;
+  border-radius: 4px;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 992px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .search-bar input {
+    width: 80%;
+  }
+
+  .icons {
+    justify-content: center;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .logo span {
+    font-size: 18px;
+  }
+
+  .search-bar input {
+    width: 90%;
+    font-size: 14px;
+  }
+
+  .icons a {
+    font-size: 18px;
+  }
+
+  nav a {
+    font-size: 14px;
+  }
+}
+/* ===== FOOTER SECTION ===== */
+.footer {
+  background-color: #0c0c0c;
+  color: #fff;
+  padding: 60px 50px 30px;
+  font-family: 'Poppins', sans-serif;
+  border-top: 4px solid #f5290e;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.footer-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.footer-logo img {
+  width: 90px;
+  margin-bottom: 10px;
+}
+
+.footer-logo h2 {
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.footer-column h3 {
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 8px;
+}
+
+.footer-column ul li a {
+  color: #bbb;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.3s;
+}
+
+.footer-column ul li a:hover {
+  color: #f5290e;
+}
+
+.footer-column p {
+  margin: 5px 0;
+  color: #bbb;
+}
+
+.footer-img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-top: 10px;
+}
+
+.social {
+  margin-top: 15px;
+}
+
+.social p {
+  font-size: 0.95rem;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.social-icons a {
+  color: #fff;
+  font-size: 1.2rem;
+  margin: 0 8px;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #f5290e;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 40px;
+  border-top: 1px solid #333;
+  padding-top: 15px;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+.footer-bottom .policy a {
+  color: #fff;
+  text-decoration: none;
+  margin: 0 5px;
+}
+
+.footer-bottom .policy a:hover {
+  color: #f5290e;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 992px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+.trip-section {
+  background-color: #f7f8fa;
+  padding: 50px 20px;
+  font-family: "Poppins", sans-serif;
+  text-align: center;
+}
+
+.trip-title {
+  font-size: 28px;
+  margin-bottom: 30px;
+  color: #000;
+}
+
+.trip-container {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* LEFT: IMAGE CARD */
+.trip-image {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  width: 500px;
+}
+
+.trip-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.trip-info {
+  background-color: #f31800;
+  color: white;
+  padding: 15px 20px;
+  border-radius: 0 0 10px 10px;
+}
+
+.trip-info h3 {
+  margin: 0;
+}
+
+.trip-info p {
+  margin: 5px 0;
+}
+
+.trip-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.discount {
+  background: none;
+  font-weight: bold;
+}
+
+.stars {
+  font-size: 18px;
+  color: white;
+}
+
+/* RIGHT: TEXT DETAILS */
+.trip-details {
+  max-width: 500px;
+}
+
+.trip-details h4 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.trip-details p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #333;
+}
+
+.trip-details h5 {
+  margin-top: 20px;
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: #000;
+}
+
+.trip-details ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.trip-details li {
+  margin-bottom: 6px;
+}
+
+/* BUTTON */
+.buy-btn {
+  background-color: #f31800;
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.buy-btn:hover {
+  background-color: #000;
+  color: white;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .trip-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .trip-image,
+  .trip-details {
+    width: 90%;
+  }
+
+  .trip-details {
+    text-align: center;
+  }
+}
+.destination-slider {
+  width: 90%;
+  margin: 40px auto;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.slider-track {
+  display: flex;
+  animation: scroll 12s infinite linear;
+}
+
+.slide {
+  min-width: 33.33%;
+  text-align: center;
+  transition: transform 0.5s;
+  gap: 40px
+}
+
+.slide img {
+  width: 100%;
+  height: 250px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.slide h3 {
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin-top: 10px;
+  color: #000;
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  30% { transform: translateX(-33.33%); }
+  60% { transform: translateX(-66.66%); }
+  90% { transform: translateX(-100%); }
+  100% { transform: translateX(0); }
+}
+
+ </style>
+</head>
+<body>
+<header>
+  <!-- Logo -->
+  <div class="logo">
+    <img src="logo.png" alt="Wanderwise Logo" />
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-bar">
+    <input type="text" placeholder="Search Destinations" />
+    <button><i class="fas fa-search"></i></button>
+  </div>
+
+  <!-- Icons -->
+  <div class="icons">
+    <a href="profile.html">
+      <img src="https://randomuser.me/api/portraits/women/68.jpg" class="profile-img" alt="Profile">
+    </a>
+    <a href="wish.html"><i class="fa-regular fa-heart"></i></a>
+    <a href="cart.html"><i class="fa-solid fa-cart-shopping"></i></a>
+    <a href="#"><i class="fa-regular fa-bell"></i></a>
+  </div>
+
+  <!-- Navigation Menu -->
+  <nav>
+    <a href="home.html" class="active">Home</a>
+    <a href="dest.html">Destinations</a>
+    <a href="cat.html">Categories</a>
+    <a href="package.html">Packages</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+</header>
+
+<section class="trip-section">
+  <h2 class="trip-title">Bali Vacation Trip</h2>
+
+  <div class="trip-container">
+    <!-- LEFT: IMAGE -->
+    <div class="trip-image">
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb" alt="Bali Vacation">
+      <div class="trip-info">
+        <h3>Bali Vacation Trip</h3>
+        <p>8 Days / 7 Nights</p>
+        <p><strong>Rs.25000</strong></p>
+        <div class="trip-footer">
+          <span class="discount">50%Off</span>
+          <span class="stars">★★★★★</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: DETAILS -->
+    <div class="trip-details">
+      <h4>The Island of the Gods – Where Paradise Meets Culture</h4>
+      <p>
+        Bali is more than just a destination — it’s an experience.
+        From its lush rice terraces and sacred temples to sun-drenched beaches
+        and vibrant markets, Bali offers the perfect balance of relaxation,
+        adventure, and cultural immersion.
+      </p>
+
+      <h5>Perfect For</h5>
+      <ul>
+        <li>Couples and honeymooners</li>
+        <li>Solo travelers</li>
+        <li>Adventure seekers and culture lovers</li>
+        <li>Wellness retreats and digital nomads</li>
+      </ul>
+<br>
+      <a href="pay.html" class="buy-btn">Buy now</a>
+
+    </div>
+  </div>
+</section>
+
+<div class="destination-slider">
+  <div class="slider-track">
+    <div class="slide">
+      <img src="d2.png" alt="Goa destination">
+      <h3>Goa Destination</h3>
+    </div>
+    <div class="slide">
+      <img src="d3.png" alt="Maldives destination">
+      <h3>Maldives Destination</h3>
+    </div>
+    <div class="slide">
+      <img src="d5.png" alt="Bali destination">
+      <h3>Bali Destination</h3>
+    </div>
+  </div>
+</div>
+
+
+</body>
+<!-- ====== FOOTER SECTION ====== -->
+<footer class="footer">
+  <div class="footer-container">
+    
+    <!-- Logo -->
+    <div class="footer-logo">
+      <img src="logo.png" alt="Wanderwise Logo">
+      <h2>Wanderwise</h2>
+    </div>
+
+    <!-- About Us -->
+    <div class="footer-column">
+      <h3>About Us</h3>
+      <ul>
+        <li><a href="#">Who We Are</a></li>
+        <li><a href="#">Our Mission</a></li>
+        <li><a href="#">How It Works</a></li>
+        <li><a href="#">Success</a></li>
+        <li><a href="#">Vacations</a></li>
+      </ul>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-column">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">Browse</a></li>
+        <li><a href="#">Packages</a></li>
+        <li><a href="#">Categories</a></li>
+        <li><a href="#">Support</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+
+    <!-- Explore -->
+    <div class="footer-column">
+      <h3>Explore</h3>
+      <ul>
+        <li><a href="#">Adventure</a></li>
+        <li><a href="#">Beach</a></li>
+        <li><a href="#">City Tours</a></li>
+        <li><a href="#">Family</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact & Social -->
+    <div class="footer-column contact">
+      <h3>Contact & Social</h3>
+      <p>123 Saik Street, Chennai, TN</p>
+      <p>+91-7867980-688</p>
+      <p>Wan@wanderwisetravel.com</p>
+      <img src="foot1.png" alt="Travel" class="footer-img">
+
+      <div class="social">
+        <p>Follow Us On :</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-google"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 wanderwisevacation. All rights reserved.</p>
+    <div class="policy">
+      <a href="#">Terms & Conditions</a> |
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+</html>
+

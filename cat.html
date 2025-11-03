@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wanderwise - Travel & Vacation</title>
+  <style>
+ @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #f9fafc;
+}
+
+/* ===== HEADER CONTAINER ===== */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #ffffff;
+  padding: 15px 40px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== LOGO ===== */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo img {
+  width: 100px;
+  height: 100px;
+}
+
+.logo span {
+  font-weight: 600;
+  color: #111;
+  font-size: 20px;
+}
+
+/* ===== SEARCH BAR ===== */
+.search-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+.search-bar input {
+  width: 60%;
+  padding: 12px 20px;
+  border-radius: 40px;
+  border: none;
+  background-color: #f5290e;
+  color: #fff;
+  font-size: 16px;
+  outline: none;
+}
+
+.search-bar input::placeholder {
+  color: #fff;
+}
+
+.search-bar button {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  margin-left: -40px;
+  cursor: pointer;
+}
+
+/* ===== ICONS ===== */
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.icons a {
+  color: #000;
+  font-size: 30px;
+  transition: 0.3s;
+  text-decoration: none;
+}
+
+.icons a:hover {
+  color: #f5290e;
+}
+
+.profile-img {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+/* ===== NAVIGATION MENU ===== */
+nav {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 12px 0;
+  background-color: #ffffff;
+  border-top: 1px solid #eee;
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  color: #222;
+  font-size: 16px;
+  font-weight: 500;
+  transition: color 0.3s, border-bottom 0.3s;
+  position: relative;
+}
+
+nav a:hover {
+  color: #f5290e;
+}
+
+nav a.active {
+  color: #f5290e;
+  font-weight: 600;
+}
+
+nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 100%;
+  height: 2px;
+  background-color: #f5290e;
+  border-radius: 4px;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 992px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .search-bar input {
+    width: 80%;
+  }
+
+  .icons {
+    justify-content: center;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .logo span {
+    font-size: 18px;
+  }
+
+  .search-bar input {
+    width: 90%;
+    font-size: 14px;
+  }
+
+  .icons a {
+    font-size: 18px;
+  }
+
+  nav a {
+    font-size: 14px;
+  }
+}
+/* ===== FOOTER SECTION ===== */
+.footer {
+  background-color: #0c0c0c;
+  color: #fff;
+  padding: 60px 50px 30px;
+  font-family: 'Poppins', sans-serif;
+  border-top: 4px solid #f5290e;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.footer-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.footer-logo img {
+  width: 90px;
+  margin-bottom: 10px;
+}
+
+.footer-logo h2 {
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.footer-column h3 {
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 8px;
+}
+
+.footer-column ul li a {
+  color: #bbb;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.3s;
+}
+
+.footer-column ul li a:hover {
+  color: #f5290e;
+}
+
+.footer-column p {
+  margin: 5px 0;
+  color: #bbb;
+}
+
+.footer-img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-top: 10px;
+}
+
+.social {
+  margin-top: 15px;
+}
+
+.social p {
+  font-size: 0.95rem;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.social-icons a {
+  color: #fff;
+  font-size: 1.2rem;
+  margin: 0 8px;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #f5290e;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 40px;
+  border-top: 1px solid #333;
+  padding-top: 15px;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+.footer-bottom .policy a {
+  color: #fff;
+  text-decoration: none;
+  margin: 0 5px;
+}
+
+.footer-bottom .policy a:hover {
+  color: #f5290e;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 992px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+.travel-section {
+  display: flex;
+  background: #f8f8f8;
+  padding: 20px;
+  gap: 30px;
+}
+
+/* Filter Panel */
+.filter-section {
+  width: 300px;
+  background: red;
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.filter-group {
+  margin-bottom: 20px;
+}
+
+.filter-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.filter-group input[type="text"],
+.filter-group input[type="range"] {
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: 5px;
+}
+
+.filter-section button {
+  width: 100%;
+  background: white;
+  color: black;
+  border: none;
+  padding: 10px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Cards */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  flex: 1;
+}
+
+.card {
+  background: red;
+  color: white;
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 15px;
+}
+
+.book-btn {
+  display: block;
+  text-align: center;
+  background: white;
+  color: black;
+  padding: 8px 0;
+  text-decoration: none;
+  border-radius: 8px;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+.book-btn:hover {
+  background: #ddd;
+}
+
+/* Heart */
+.heart-icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: white;
+  color: red;
+  border-radius: 50%;
+  padding: 5px;
+  cursor: pointer;
+  font-size: 18px;
+  transition: all 0.3s;
+}
+.heart-icon.active {
+  background: red;
+  color: white;
+}
+
+ </style>
+</head>
+<body>
+<header>
+  <!-- Logo -->
+  <div class="logo">
+    <img src="logo.png" alt="Wanderwise Logo" />
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-bar">
+    <input type="text" placeholder="Search Destinations" />
+    <button><i class="fas fa-search"></i></button>
+  </div>
+
+  <!-- Icons -->
+  <div class="icons">
+    <a href="profile.html">
+      <img src="https://randomuser.me/api/portraits/women/68.jpg" class="profile-img" alt="Profile">
+    </a>
+    <a href="wish.html"><i class="fa-regular fa-heart"></i></a>
+    <a href="cart.html"><i class="fa-solid fa-cart-shopping"></i></a>
+    <a href="#"><i class="fa-regular fa-bell"></i></a>
+  </div>
+
+  <!-- Navigation Menu -->
+  <nav>
+    <a href="home.html" class="active">Home</a>
+    <a href="dest.html">Destinations</a>
+    <a href="cat.html">Categories</a>
+    <a href="package.html">Packages</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+</header>
+
+<section class="travel-section">
+  <!-- FILTER SECTION -->
+  <div class="filter-section">
+    <form id="filterForm">
+      <h2>Filter Section</h2>
+
+      <!-- Price Range -->
+      <div class="filter-group">
+        <label>Price Range</label>
+        <div class="price-values">
+          <span>10,000</span>
+          <span>2,00,000</span>
+        </div>
+        <input type="range" min="10000" max="200000" value="50000" step="1000" />
+      </div>
+
+      <!-- Destination -->
+      <div class="filter-group">
+        <label>Destination</label>
+        <div class="row">
+          <div>
+            <label>Country</label>
+            <input type="text" placeholder="Enter country" />
+          </div>
+          <div>
+            <label>City</label>
+            <input type="text" placeholder="Enter city" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>From</label>
+            <input type="text" placeholder="Start" />
+          </div>
+          <div>
+            <label>To</label>
+            <input type="text" placeholder="End" />
+          </div>
+        </div>
+        <div>
+          <label>Duration</label>
+          <input type="text" placeholder="Number of days" />
+        </div>
+      </div>
+
+      <!-- Trip Type -->
+      <div class="filter-group">
+        <label>Trip Type</label>
+        <div class="checkbox-list">
+          <label><input type="checkbox" /> Beach holiday</label>
+          <label><input type="checkbox" /> Adventure holiday</label>
+          <label><input type="checkbox" /> Honeymoon holiday</label>
+          <label><input type="checkbox" /> Family Vacation Trip</label>
+          <label><input type="checkbox" /> Cultural Trip holiday</label>
+          <label><input type="checkbox" /> Budget Travel</label>
+        </div>
+      </div>
+
+      <!-- Accommodation Type -->
+      <div class="filter-group">
+        <label>Accommodation Type</label>
+        <label><input type="radio" name="stay" /> Hotel</label>
+        <label><input type="radio" name="stay" /> Resort</label>
+        <label><input type="radio" name="stay" /> Villa</label>
+        <label><input type="radio" name="stay" /> Hostel</label>
+      </div>
+
+      <!-- Departure City -->
+      <div class="filter-group">
+        <label>Departure City</label>
+        <label><input type="radio" name="departure" /> Mumbai</label>
+        <label><input type="radio" name="departure" /> Delhi</label>
+        <label><input type="radio" name="departure" /> Bangalore</label>
+        <label><input type="radio" name="departure" /> Chennai</label>
+        <label><input type="radio" name="departure" /> Kolkata</label>
+      </div>
+
+      <!-- Special Offer -->
+      <div class="filter-group">
+        <label>Special Offer</label>
+        <label><input type="radio" name="offer" /> Discount</label>
+        <label><input type="radio" name="offer" /> Last minute-deals</label>
+        <label><input type="radio" name="offer" /> All-inclusive</label>
+      </div>
+
+      <!-- Suitable For -->
+      <div class="filter-group">
+        <label>Suitable For</label>
+        <label><input type="radio" name="suitable" /> Solo</label>
+        <label><input type="radio" name="suitable" /> Couple</label>
+        <label><input type="radio" name="suitable" /> Family</label>
+      </div>
+
+      <!-- Ratings -->
+      <div class="filter-group">
+        <label>Ratings</label>
+        <label><input type="radio" name="rating" /> 5 star</label>
+        <label><input type="radio" name="rating" /> 4 star & Above</label>
+      </div>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <!-- CARD GRID (6 ROWS × 3 COLUMNS = 18) -->
+  <div class="cards-container">
+    <!-- Repeatable Card -->
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600" alt="Paris">
+      <span class="heart-icon">♥</span>
+      <div class="card-content">
+        <h3>Paris</h3>
+        <p>6 Days / 5 Nights</p>
+        <p>$1200</p>
+        <a href="book.html" class="book-btn">Book now</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600" alt="Bali">
+      <span class="heart-icon">♥</span>
+      <div class="card-content">
+        <h3>Bali</h3>
+        <p>8 Days / 7 Nights</p>
+        <p>$2200</p>
+        <a href="book.html" class="book-btn">Book now</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1493558103817-58b2924bce98?w=600" alt="Cape Town">
+      <span class="heart-icon">♥</span>
+      <div class="card-content">
+        <h3>Cape Town</h3>
+        <p>7 Days / 6 Nights</p>
+        <p>$1800</p>
+        <a href="book.html" class="book-btn">Book now</a>
+      </div>
+    </div>
+
+    <!-- Repeat similar cards -->
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=600" alt="Tokyo">
+      <span class="heart-icon">♥</span>
+      <div class="card-content">
+        <h3>Tokyo</h3>
+        <p>5 Days / 4 Nights</p>
+        <p>$2000</p>
+        <a href="book.html" class="book-btn">Book now</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=600" alt="Sydney">
+      <span class="heart-icon">♥</span>
+      <div class="card-content">
+        <h3>Sydney</h3>
+        <p>7 Days / 6 Nights</p>
+        <p>$2500</p>
+        <a href="book.html" class="book-btn">Book now</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600" alt="Dubai">
+      <span class="heart-icon">♥</span>
+      <div class="card-content">
+        <h3>Dubai</h3>
+        <p>4 Days / 3 Nights</p>
+        <p>$1100</p>
+        <a href="book.html" class="book-btn">Book now</a>
+      </div>
+    </div>
+
+    <!-- Add more cards up to 18 -->
+    <div class="card"><img src="hp1.png"><span class="heart-icon">♥</span><div class="card-content"><h3>New York</h3><p>6 Days / 5 Nights</p><p>$2400</p><a href="#" class="book-btn">Book now</a></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1543353071-087092ec393a?w=600"><span class="heart-icon">♥</span><div class="card-content"><h3>Rome</h3><p>5 Days / 4 Nights</p><p>$1700</p><a href="#" class="book-btn">Book now</a></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1483683804023-6ccdb62f86ef?w=600"><span class="heart-icon">♥</span><div class="card-content"><h3>Maldives</h3><p>6 Days / 5 Nights</p><p>$2800</p><a href="#" class="book-btn">Book now</a></div></div>
+
+    <div class="card"><img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad?w=600"><span class="heart-icon">♥</span><div class="card-content"><h3>London</h3><p>5 Days / 4 Nights</p><p>$2000</p><a href="#" class="book-btn">Book now</a></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=600"><span class="heart-icon">♥</span><div class="card-content"><h3>Seoul</h3><p>7 Days / 6 Nights</p><p>$2100</p><a href="#" class="book-btn">Book now</a></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1503264116251-35a269479413?w=600"><span class="heart-icon">♥</span><div class="card-content"><h3>Singapore</h3><p>6 Days / 5 Nights</p><p>$1800</p><a href="#" class="book-btn">Book now</a></div></div>
+
+    <div class="card"><img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=600"><span class="heart-icon">♥</span><div class="card-content"><h3>Bangkok</h3><p>5 Days / 4 Nights</p><p>$1400</p><a href="#" class="book-btn">Book now</a></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1549880338-65ddcdfd017b?w=600"><span class="heart-icon">♥</span><div class="card-content"><h3>Los Angeles</h3><p>6 Days / 5 Nights</p><p>$2300</p><a href="#" class="book-btn">Book now</a></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600"><span class="heart-icon">♥</span><div class="card-content"><h3>Vienna</h3><p>4 Days / 3 Nights</p><p>$1600</p><a href="#" class="book-btn">Book now</a></div></div>
+
+    <div class="card"><img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600"><span class="heart-icon">♥</span><div class="card-content"><h3>Prague</h3><p>5 Days / 4 Nights</p><p>$1500</p><a href="#" class="book-btn">Book now</a></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1483683804023-6ccdb62f86ef?w=600"><span class="heart-icon">♥</span><div class="card-content"><h3>Hawaii</h3><p>7 Days / 6 Nights</p><p>$3000</p><a href="#" class="book-btn">Book now</a></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600"><span class="heart-icon">♥</span><div class="card-content"><h3>Amsterdam</h3><p>5 Days / 4 Nights</p><p>$1900</p><a href="#" class="book-btn">Book now</a></div></div>
+  </div>
+</section>
+
+<script>
+    // Toggle favorite heart
+document.querySelectorAll('.heart-icon').forEach(icon => {
+  icon.addEventListener('click', () => {
+    icon.classList.toggle('active');
+  });
+});
+
+// Filter form submission
+document.getElementById('filterForm').addEventListener('submit', e => {
+  e.preventDefault();
+  alert('Filters applied!');
+});
+
+</script>
+
+</body>
+<!-- ====== FOOTER SECTION ====== -->
+<footer class="footer">
+  <div class="footer-container">
+    
+    <!-- Logo -->
+    <div class="footer-logo">
+      <img src="logo.png" alt="Wanderwise Logo">
+      <h2>Wanderwise</h2>
+    </div>
+
+    <!-- About Us -->
+    <div class="footer-column">
+      <h3>About Us</h3>
+      <ul>
+        <li><a href="#">Who We Are</a></li>
+        <li><a href="#">Our Mission</a></li>
+        <li><a href="#">How It Works</a></li>
+        <li><a href="#">Success</a></li>
+        <li><a href="#">Vacations</a></li>
+      </ul>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-column">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">Browse</a></li>
+        <li><a href="#">Packages</a></li>
+        <li><a href="#">Categories</a></li>
+        <li><a href="#">Support</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+
+    <!-- Explore -->
+    <div class="footer-column">
+      <h3>Explore</h3>
+      <ul>
+        <li><a href="#">Adventure</a></li>
+        <li><a href="#">Beach</a></li>
+        <li><a href="#">City Tours</a></li>
+        <li><a href="#">Family</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact & Social -->
+    <div class="footer-column contact">
+      <h3>Contact & Social</h3>
+      <p>123 Saik Street, Chennai, TN</p>
+      <p>+91-7867980-688</p>
+      <p>Wan@wanderwisetravel.com</p>
+      <img src="foot1.png" alt="Travel" class="footer-img">
+
+      <div class="social">
+        <p>Follow Us On :</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-google"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 wanderwisevacation. All rights reserved.</p>
+    <div class="policy">
+      <a href="#">Terms & Conditions</a> |
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+</html>
+
